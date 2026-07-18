@@ -1,31 +1,28 @@
-version: '3.8'
 services:
-  mariadb:
-    image: bitnami/mariadb:latest
+  db:
+    image: mariadb:10.11
     environment:
-      - ALLOW_EMPTY_PASSWORD=yes
-      - MARIADB_USER=bn_moodle
-      - MARIADB_DATABASE=bitnami_moodle
+      - MARIADB_ROOT_PASSWORD=root
+      - MARIADB_DATABASE=moodle
+      - MARIADB_USER=moodle
+      - MARIADB_PASSWORD=moodle
     volumes:
-      - 'mariadb_data:/bitnami/mariadb'
+      - db_data:/var/lib/mysql
 
   moodle:
-    image: bitnami/moodle:latest
+    build: .
     ports:
-      - '8080:8080'
-      - '8443:8443'
-    environment:
-      - MOODLE_DATABASE_USER=bn_moodle
-      - MOODLE_DATABASE_NAME=bitnami_moodle
-      - ALLOW_EMPTY_PASSWORD=yes
+      - "8080:80"
     volumes:
-      - 'moodle_data:/bitnami/moodle'
-      # Montaremos la carpeta local de plugins más adelante
+      - moodle_data:/var/www/moodledata
+      # Estas dos líneas nos servirán mañana para inyectar los plugins
+      - ./local_wsresources:/var/www/html/local/wsresources
+      - ./local_wsmanagesections:/var/www/html/local/wsmanagesections
     depends_on:
-      - mariadb
+      - db
 
 volumes:
-  mariadb_data:
+  db_data:
     driver: local
   moodle_data:
     driver: local
