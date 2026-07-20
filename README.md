@@ -29,7 +29,7 @@ El sistema genera la estructura del curso, el contenido de cada sección, imáge
 ## 1. Clonar el repositorio
 
 ```bash
-git clone <URL_DEL_REPOSITORIO>
+git clone https://github.com/JDiegocampos/ai-course-builder.git
 cd ai-course-builder
 ```
 
