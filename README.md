@@ -24,6 +24,145 @@ El sistema genera la estructura del curso, el contenido de cada sección, imáge
 
 ---
 
+# Cómo ejecutar la aplicación
+
+## 1. Clonar el repositorio
+
+```bash
+git clone <URL_DEL_REPOSITORIO>
+cd ai-course-builder
+```
+
+---
+
+## 2. Configurar el backend
+
+Ingresar al directorio del backend.
+
+```bash
+cd backend
+```
+
+Crear un entorno virtual.
+
+### Windows
+
+```bash
+python -m venv venv
+venv\Scripts\activate
+```
+
+### Linux / macOS
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
+
+Instalar las dependencias.
+
+```bash
+pip install -r requirements.txt
+```
+
+Crear un archivo `.env` utilizando como referencia el siguiente contenido:
+
+```env
+SECRET_KEY=...
+
+DEBUG=True
+
+MOODLE_URL=http://moodle
+MOODLE_TOKEN=TOKEN_GENERADO_EN_MOODLE
+MOODLE_CATEGORY_ID=1
+
+GROQ_API_KEY=TU_GROQ_API_KEY
+
+OPENAI_API_KEY=TU_OPENAI_API_KEY
+
+OPENAI_TTS_MODEL=gpt-4o-mini-tts
+OPENAI_TTS_VOICE=alloy
+```
+
+---
+
+## 3. Levantar los servicios con Docker
+
+Desde la raíz del proyecto ejecutar:
+
+```bash
+docker compose up --build
+```
+
+Este comando iniciará los siguientes servicios:
+
+- Backend (Django)
+- Frontend (React)
+- Moodle
+- MariaDB
+
+---
+
+## 4. Ejecutar las migraciones
+
+Una vez los contenedores estén ejecutándose:
+
+```bash
+docker exec -it backend python manage.py migrate
+```
+
+---
+
+## 5. Crear un superusuario (opcional)
+
+Si se desea acceder al panel administrativo de Django:
+
+```bash
+docker exec -it backend python manage.py createsuperuser
+```
+
+---
+
+## 6. Finalizar la instalación de Moodle
+
+Abrir en el navegador:
+
+```
+http://localhost:8080
+```
+
+Completar el asistente de instalación de Moodle.
+
+Una vez finalizada la instalación, seguir los pasos descritos en la sección **Configuración del token de Moodle** para habilitar los Web Services y generar el token de acceso.
+
+---
+
+## 7. Acceder a la aplicación
+
+Una vez todos los servicios estén levantados, estarán disponibles en:
+
+| Servicio | URL |
+|----------|-----|
+| Frontend | http://localhost:5173 |
+| Backend | http://localhost:8000 |
+| Moodle | http://localhost:8080 |
+
+---
+
+## 8. Flujo de uso
+
+Desde la interfaz web es posible:
+
+1. Crear un nuevo curso indicando el tema y la cantidad de secciones.
+2. Generar automáticamente el contenido mediante IA.
+3. Visualizar la estructura del curso.
+4. Consultar el contenido generado de cada sección.
+5. Visualizar las imágenes generadas mediante Pollinations AI.
+6. Reproducir los audios generados mediante OpenAI Text-to-Speech.
+7. Intentar publicar el curso en Moodle utilizando la integración implementada mediante Web Services.
+
+---
+
 # Cómo levantar Moodle local
 
 El proyecto utiliza Docker Compose para ejecutar todos los servicios.
