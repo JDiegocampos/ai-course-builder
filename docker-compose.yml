@@ -1,0 +1,80 @@
+services:
+
+  mariadb:
+    image: mariadb:10.11
+    container_name: moodle-db
+
+    environment:
+      MARIADB_ROOT_PASSWORD: root
+      MARIADB_DATABASE: moodle
+      MARIADB_USER: moodle
+      MARIADB_PASSWORD: moodle
+
+    volumes:
+      - moodle_db:/var/lib/mysql
+
+    restart: unless-stopped
+
+  moodle:
+    build:
+      context: ./moodle_docker
+
+    container_name: moodle
+
+    depends_on:
+      - mariadb
+
+    ports:
+      - "8080:80"
+
+    volumes:
+      - moodle_data:/var/www/moodledata
+      - ./moodle_docker/local_wsresources:/var/www/html/local/wsresources
+      - ./moodle_docker/local_wsmanagesections:/var/www/html/local/wsmanagesections
+
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./backend
+
+    container_name: backend
+
+    depends_on:
+      - moodle
+
+    env_file:
+      - ./backend/.env
+
+    environment:
+      MOODLE_URL: http://moodle
+
+    ports:
+      - "8000:8000"
+
+    volumes:
+      - ./backend:/app
+
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+
+    container_name: frontend
+
+    depends_on:
+      - backend
+
+    ports:
+      - "5173:5173"
+
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+
+    restart: unless-stopped
+
+volumes:
+  moodle_db:
+  moodle_data:

@@ -1,5 +1,7 @@
 FROM php:8.2-apache
 
+RUN a2enmod rewrite
+
 # 1. Instalar dependencias y extensiones PHP (Añadimos exif)
 RUN apt-get update && apt-get install -y \
     git \
