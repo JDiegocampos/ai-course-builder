@@ -11,6 +11,11 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 """
 
 from pathlib import Path
+from dotenv import load_dotenv
+import os
+
+load_dotenv()
+
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -20,12 +25,15 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-i_o^+k4-*%dx0n4)wm!(1e%ajezg!+$p7p2ki@#&*1=ymoadzz'
+SECRET_KEY = os.getenv("SECRET_KEY")
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.getenv("DEBUG") == "True"
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    "localhost",
+    "127.0.0.1",
+]
 
 
 # Application definition
@@ -60,6 +68,7 @@ MIDDLEWARE = [
 
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",
+    "http://127.0.0.1:5173",
 ]
 
 MEDIA_URL = "/media/"
@@ -131,3 +140,51 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
 STATIC_URL = 'static/'
+
+GROQ_API_KEY = os.getenv("GROQ_API_KEY")
+
+GROQ_MODEL = os.getenv(
+    "GROQ_MODEL",
+    "llama-3.3-70b-versatile",
+)
+
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "handlers": {
+        "console": {
+            "class": "logging.StreamHandler",
+        },
+    },
+    "root": {
+        "handlers": [
+            "console",
+        ],
+        "level": "INFO",
+    },
+}
+
+# AI Services
+HUGGINGFACE_API_KEY = os.getenv(
+    "HUGGINGFACE_API_KEY",
+)
+
+ELEVENLABS_API_KEY = os.getenv(
+    "ELEVENLABS_API_KEY",
+)
+
+OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
+
+OPENAI_TTS_MODEL = os.getenv(
+    "OPENAI_TTS_MODEL",
+    default="gpt-4o-mini-tts",
+)
+
+OPENAI_TTS_VOICE = os.getenv(
+    "OPENAI_TTS_VOICE",
+    default="alloy",
+)
+
+MOODLE_URL = os.getenv("MOODLE_URL")
+MOODLE_TOKEN = os.getenv("MOODLE_TOKEN")
+MOODLE_CATEGORY_ID = int(os.getenv("MOODLE_CATEGORY_ID", default=1))
